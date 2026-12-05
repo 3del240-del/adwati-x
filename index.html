@@ -2752,7 +2752,7 @@ function doRoute(){
  if(h.indexOf('tools/')===0&&TMAP[h.slice(6)]){
   var x=TMAP[h.slice(6)];
   var name=(LANG==='ar')?x.ar.name:x.en.name,d=(LANG==='ar')?x.ar.desc:x.en.desc;
-  var sd=SEOD[x.id];if(sd)desc=(LANG==='ar')?sd.ar:sd.en;
+  var sd=SEOD[x.id];desc=sd?((LANG==='ar')?sd.ar:sd.en):d;
   title=name+' — أدواتي';
   app.innerHTML=toolHTML(x);
   var stage=$('#stage',app);
