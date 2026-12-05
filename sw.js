@@ -1,5 +1,5 @@
 /* أدواتي — Service Worker */
-var CACHE='adwati-v3';
+var CACHE='adwati-v4';
 var SHELL=['./','./index.html','./manifest.json','./icon-128.png','./icon-512.png'];
 
 self.addEventListener('install',function(e){
