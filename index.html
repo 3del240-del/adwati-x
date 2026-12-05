@@ -25,7 +25,8 @@
 <script>
 window.addEventListener('error',function(e){
   var b=document.getElementById('bootErr');
-  if(b){b.style.display='block';b.textContent='⚠ خطأ: '+(e.message||'script error');}
+  try{console.error('[adwati]',e&&e.message);}catch(_){}
+  if(b){b.style.display='block';b.textContent=(document.documentElement.lang==='en'?'⚠ Something went wrong on this page. Please reload.':'⚠ حصل خطأ غير متوقع في الصفحة. جرّب تحديثها.');}
 });
 </script>
 <style>
@@ -308,6 +309,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;background:var(--card)}
       <div class="fabout">
         <a class="logo" href="#/"><svg viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="13" height="13" rx="4" fill="var(--pri)"/><rect x="17" y="2" width="13" height="13" rx="6.5" fill="var(--cya)"/><rect x="2" y="17" width="13" height="13" rx="6.5" fill="var(--vio)"/><rect x="17" y="17" width="13" height="13" rx="4" fill="var(--pri)" opacity=".45"/></svg><span class="ruqaa" id="fLogo">أدواتي</span></a>
         <p data-i18n="f_slogan">كل أدواتك الرقمية في مكان واحد.</p>
+        <p class="fdev"><span data-i18n="f_dev">تطوير:</span> <b>محمد عادل الرويني</b></p>
       </div>
       <div><h4 data-i18n="nav_platform">المنصة</h4><div id="fcol1"></div></div>
       <div><h4 data-i18n="nav_legal">قانوني</h4><div id="fcol2"></div></div>
@@ -444,7 +446,8 @@ var UI={
  nav_about:{ar:'من نحن',en:'About'},nav_faq:{ar:'الأسئلة الشائعة',en:'FAQ'},
  nav_privacy:{ar:'سياسة الخصوصية',en:'Privacy Policy'},nav_terms:{ar:'شروط الاستخدام',en:'Terms of Service'},nav_contact:{ar:'اتصل بنا',en:'Contact'},
  f_slogan:{ar:'كل أدواتك الرقمية في مكان واحد.',en:'All your digital tools in one place.'},
- f_copy:{ar:'© 2025 أدواتي — جميع الحقوق محفوظة.',en:'© 2025 Adawati — All rights reserved.'},
+ f_copy:{ar:'© 2025 أدواتي — من تطوير محمد عادل الرويني. جميع الحقوق محفوظة.',en:'© 2025 Adawati — built by Mohammed Adel Elrewiny. All rights reserved.'},
+ f_dev:{ar:'تطوير:',en:'Built by:'},
  nav_platform:{ar:'المنصة',en:'Platform'},nav_legal:{ar:'قانوني',en:'Legal'},
  whyT:{ar:'لماذا تختار أدواتي؟',en:'Why choose Adawati?'},
  whyP:{ar:'بنينا منصة تجمع كل ما تحتاجه للتعامل مع ملفاتك اليومية، بسرعة عالية وخصوصية مطلقة، دون حسابات ولا انتظار.',en:'One platform for everything you need with your daily files — fast, fully private, no accounts, no waiting.'},
@@ -1314,12 +1317,29 @@ function runTrimAudio(c){
 }
 function runVideoRec(opts){
  return function(c){
-  return recordVideo(c.file,{
-   start:0,end:null,
-   bitrate:opts.bitrateFrom?+c.get(opts.bitrateFrom)*1000:(opts.bitrate||4000),
-   withAudio:opts.audio,
-   onProgress:c.progress,signal:c.signal
-  }).then(function(b){return{blob:b,name:swapExt(c.file.name,'webm'),video:true};});
+  var target=opts.bitrateFrom?+c.get(opts.bitrateFrom)*1000:(opts.bitrate||4000);
+  var prep=Promise.resolve(null);
+  if(opts.capToSource){
+   prep=mediaDuration(c.file,true).then(function(d){
+    if(d>0&&c.file.size){
+     var srcKbps=(c.file.size*8)/d/1000;
+     var cap=Math.max(150,Math.round(srcKbps*0.75));
+     if(target>cap)target=cap;
+    }
+    return null;
+   }).catch(function(){return null;});
+  }
+  return prep.then(function(){
+   return recordVideo(c.file,{
+    start:0,end:null,
+    bitrate:target,
+    withAudio:opts.audio,
+    onProgress:c.progress,signal:c.signal
+   });
+  }).then(function(b){
+   if(opts.keepIfBigger&&b.size>=c.file.size)return{blob:c.file,name:c.file.name,video:true};
+   return{blob:b,name:swapExt(c.file.name,'webm'),video:true};
+  });
  };
 }
 function runVideoTrim(c){
@@ -1401,7 +1421,7 @@ S('pdf-text','pdf','file-search','مستخرج نصوص PDF','PDF Text Extractor
 var VACC='video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.mkv,.avi';
 S('video-downloader','video','download','تحميل فيديو من رابط','Video URL Downloader','الصق رابط من تيك توك أو فيسبوك أو انستجرام أو رابط مباشر، واختر الجودة من قائمة الخيارات.','Paste a link from TikTok, Facebook, Instagram or a direct URL, then pick a quality.',{kind:'urldl',kw:['تحميل','تنزيل','تيك توك','فيسبوك','انستجرام','انستا','واترمارك','علامة','download','tiktok','facebook','instagram']});
 S('video-compressor','video','minimize-2','ضاغط الفيديو','Video Compressor','قلّص حجم الفيديو بجودة قابلة للتعديل مع تتبع مباشر للتقدم.','Shrink video size with adjustable quality and live progress.',{kw:['ضغط','فيديو','compress'],accept:VACC,maxMB:LIMITS.video,controls:[
- {k:'br',ty:'select',l:{ar:'مستوى الجودة',en:'Quality level'},o:[['9000',{ar:'أقصى — قريب من الأصل',en:'Maximum — near original'}],['6000',{ar:'عالية',en:'High'}],['3000',{ar:'متوازنة',en:'Balanced'}],['1200',{ar:'مضغوط',en:'Compressed'}]],d:'3000'}],run:runVideoRec({bitrateFrom:'br'})});
+ {k:'br',ty:'select',l:{ar:'مستوى الجودة',en:'Quality level'},o:[['9000',{ar:'أقصى — قريب من الأصل',en:'Maximum — near original'}],['6000',{ar:'عالية',en:'High'}],['3000',{ar:'متوازنة',en:'Balanced'}],['1200',{ar:'مضغوط',en:'Compressed'}]],d:'3000'}],run:runVideoRec({bitrateFrom:'br',capToSource:true,keepIfBigger:true})});
 S('video-converter','video','repeat','محوّل الفيديو','Video Converter','حوّل الفيديو إلى WebM المتوافق مع كل المتصفحات الحديثة.','Convert video to universally supported WebM.',{kw:['فيديو','تحويل','convert'],accept:VACC,maxMB:LIMITS.video,controls:[{k:'br',ty:'select',l:{ar:'الجودة',en:'Quality'},o:[['9000',{ar:'أقصى',en:'Maximum'}],['8000',{ar:'عالية',en:'High'}],['4000',{ar:'متوازنة',en:'Balanced'}]],d:'4000'}],run:runVideoRec({bitrateFrom:'br'})});
 S('video-trimmer','video','scissors','قصّ الفيديو','Video Trimmer','اقطع المقطع الذي تريده مع معاينة مباشرة وشريط تحديد.','Trim the exact segment with a live preview and selection bar.',{kw:['قص','trim','فيديو','كاب كات'],accept:VACC,maxMB:LIMITS.video,trimUI:true,controls:[],run:runVideoTrim});
 S('video-cropper','video','crop','تكوير الفيديو','Video Cropper','قصّ الفيديو لنسب مثل 1:1 و9:16 لمنصات التواصل.','Crop video to 1:1, 9:16 and more for social platforms.',{kw:['قص','فيديو','crop'],accept:VACC,maxMB:LIMITS.video,controls:[
@@ -1516,10 +1536,10 @@ function bFancy(x,stage){
 }
 function TXT(id,icon,arN,enN,arD,enD,build,kw){reg({id:id,cat:'text',icon:icon,kind:'text',ar:{name:arN,desc:arD},en:{name:enN,desc:enD},build:build,kw:kw||[]});}
 TXT('fancy-text','wand-sparkles','زخرفة النصوص والأسماء','Fancy Text Fonts','حوّل اسمك أو أي نص إلى عشرات الأشكال الزخرفية عربي وإنجليزي وانسخها بضغطة.','Transform any name or text into dozens of decorative styles, Arabic and English.',bFancy,['زخرفة','خطوط','أسماء','تزيين','fancy','font']);
-  TXT('age-calculator','calendar','حاسبة العمر — هجري وميلادي','Age Calculator','احسب عمرك بالسنين والأشهر والأيام بالهجري والميلادي ويوم ميلادك وعمرك القادم.','Calculate your age in Hijri and Gregorian calendars.',['حاسبة العمر','عمري','هجري','ميلادي','عمر','age'],bAge);
-TXT('color-picker','pipette','مقياس اللون من صورة','Color Picker from Image','ارفع صورة واضغط على أي لون فيها ليظهر كوده HEX وRGB وHSL للتصميم.','Upload an image and tap any color to get its HEX, RGB and HSL codes.',['لون','الوان','color','اخذ لون','piksel','بكسل'],bColorPick);
-TXT('calc-scientific','calculator','الآلة الحاسبة العلمية','Scientific Calculator','آلة حاسبة كاملة بعمليات علمية وجذور وأسس ولوغاريتمات.','Full scientific calculator with advanced operations.',['الة حاسبة','حاسبة','calculator'],bCalcSci);
-TXT('thumbnail-picker','image','اختيار أفضل صورة مصغرة','Best Thumbnail Picker','ارفع صورك المصغرة وقارنها بالمقاسات الرسمية لكل منصة ويقولك الأنسب والأفضل جودة.','Upload your thumbnails and compare them with official platform sizes to find the best.',['صورة مصغرة','thumbnail','صورة مصغرة يوتيوب','مصغرات'],bThumbPick);
+  TXT('age-calculator','calendar','حاسبة العمر — هجري وميلادي','Age Calculator','احسب عمرك بالسنين والأشهر والأيام بالهجري والميلادي ويوم ميلادك وعمرك القادم.','Calculate your age in Hijri and Gregorian calendars.',bAge,['حاسبة العمر','عمري','هجري','ميلادي','عمر','age']);
+TXT('color-picker','pipette','مقياس اللون من صورة','Color Picker from Image','ارفع صورة واضغط على أي لون فيها ليظهر كوده HEX وRGB وHSL للتصميم.','Upload an image and tap any color to get its HEX, RGB and HSL codes.',bColorPick,['لون','الوان','color','اخذ لون','piksel','بكسل']);
+TXT('calc-scientific','calculator','الآلة الحاسبة العلمية','Scientific Calculator','آلة حاسبة كاملة بعمليات علمية وجذور وأسس ولوغاريتمات.','Full scientific calculator with advanced operations.',bCalcSci,['الة حاسبة','حاسبة','calculator']);
+TXT('thumbnail-picker','image','اختيار أفضل صورة مصغرة','Best Thumbnail Picker','ارفع صورك المصغرة وقارنها بالمقاسات الرسمية لكل منصة ويقولك الأنسب والأفضل جودة.','Upload your thumbnails and compare them with official platform sizes to find the best.',bThumbPick,['صورة مصغرة','thumbnail','صورة مصغرة يوتيوب','مصغرات']);
 TXT('case-converter','case-upper','محوّل حالة النص','Text Case Converter','حوّل النص إلى أحرف كبيرة أو صغيرة أو عنوانية.','Switch text between UPPER, lower and Title case.',bCase,['حالة','نص','case']);
 TXT('word-counter','whole-word','عداد الكلمات','Word Counter','أحصِ الكلمات والجمل ووقت القراءة لحظيًا.','Count words, sentences and reading time live.',bCount,['عد','كلمات','نص']);
 TXT('char-counter','hash','عداد الأحرف','Character Counter','أحصِ الأحرف مع وبدون المسافات لحظيًا.','Count characters with and without spaces, live.',bCount,['عد','أحرف','نص']);
@@ -1543,11 +1563,12 @@ GEN('uuid-generator','fingerprint','مولّد UUID','UUID Generator','أنشئ 
 
 /* ============ البحث والعرض ============ */
 function normAr(s){return String(s).toLowerCase().replace(/[\u064B-\u0652\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ئ|ؤ/g,'ء');}
+function kwsOf(x){var k=x.kw;if(k==null)return'';return Array.isArray(k)?k.join(' '):String(k);}
 function searchTools(q){
  var nq=normAr(q).trim().split(/\s+/).filter(Boolean);
  if(!nq.length)return[];
  return TOOLS.map(function(x){
-  var hay=normAr(x.ar.name+' '+x.en.name+' '+x.ar.desc+' '+x.en.desc+' '+CATS[x.cat].n.ar+' '+CATS[x.cat].n.en+' '+(x.kw||[]).join(' '));
+  var hay=normAr(x.ar.name+' '+x.en.name+' '+x.ar.desc+' '+x.en.desc+' '+CATS[x.cat].n.ar+' '+CATS[x.cat].n.en+' '+kwsOf(x));
   return{score:nq.reduce(function(a,w){return a+(hay.indexOf(w)>-1?1:0);},0),x:x};
  }).filter(function(r){return r.score===nq.length;}).slice(0,8).map(function(r){return r.x;});
 }
@@ -1559,6 +1580,24 @@ function toolCard(x){
   +'<span class="open">'+t(UI.open)+'<i data-lucide="arrow-right"></i></span></a>';
 }
 var POPULAR=['video-downloader','qr-scanner','image-compressor','merge-pdf','video-to-mp3','qr-generator','jpg-to-png','password-generator'];
+function toolsIndexHTML(cat){
+ var cats=cat?[cat]:Object.keys(CATS);
+ return '<div class="wrap">'+cats.map(function(c){
+  var list=TOOLS.filter(function(x){return x.cat===c;});
+  return '<section class="block" id="cat-'+c+'">'
+   +'<div class="sechead"><h2 class="ruqaa">'+t(CATS[c].n)+'</h2><div class="rule"></div><span class="count">'+list.length+'</span></div>'
+   +'<div class="tools-grid">'+list.map(toolCard).join('')+'</div></section>';
+ }).join('')+'</div>';
+}
+function catsIndexHTML(){
+ return '<div class="wrap"><section class="block"><div class="sechead"><h1 class="ruqaa">'+t(UI.nav_cats)+'</h1><div class="rule"></div><span class="count">'+Object.keys(CATS).length+'</span></div>'
+  +'<div class="tools-grid">'+Object.keys(CATS).map(function(c){
+   var n=TOOLS.filter(function(x){return x.cat===c;}).length;
+   return '<a class="tcard" href="#/tools/'+c+'"><div class="tico '+CATS[c].c+'"><i data-lucide="'+CATS[c].icon+'"></i></div>'
+    +'<h3>'+t(CATS[c].n)+'</h3><p>'+(LANG==='ar'?n+' أداة':'Tools: '+n)+'</p>'
+    +'<span class="open">'+t(UI.open)+'<i data-lucide="arrow-right"></i></span></a>';
+  }).join('')+'</div></section></div>';
+}
 function homeHTML(){
  function catSec(cat){
   var list=TOOLS.filter(function(x){return x.cat===cat;});
@@ -1571,7 +1610,7 @@ function homeHTML(){
   +'<h1>'+(LANG==='ar'?'كل أدواتك <span class="tint">في مكان واحد</span>':'<span class="tint">All Your Tools</span> in One Place')+'</h1>'
   +'<p class="sub">'+(LANG==='ar'?'حوّل، اضغط، عدّل، واستخرج ملفاتك بسهولة وسرعة من مكان واحد.':'Convert, compress, edit and transform your files quickly and easily.')+'</p>'
   +'<div class="searchbox"><div class="field"><i data-lucide="search"></i><input id="sIn" type="text" placeholder="'+t(UI.search)+'" autocomplete="off"><kbd>/</kbd></div><div id="sOut"></div></div>'
-  +'<div class="chips"><span>'+t(UI.try)+'</span>'+['ضغط','تحميل','PDF','QR','MP3','باركود'].map(function(w){return '<button class="chip" data-q="'+w+'">'+w+'</button>';}).join('')+'</div>'
+  +'<div class="chips"><span>'+t(UI.try)+'</span>'+(LANG==='ar'?['ضغط','تحميل','PDF','QR','MP3','باركود']:['compress','download','PDF','QR','MP3','barcode']).map(function(w){return '<button class="chip" data-q="'+w+'">'+w+'</button>';}).join('')+'</div>'
   +'</div></section>'
   +'<div class="wrap">'
   +'<section class="block"><div class="sechead"><h2 class="ruqaa">'+t(UI.popular)+'</h2><div class="rule"></div></div>'
@@ -1762,7 +1801,7 @@ function fileEngine(x,stage){
    body=prev
     +'<div class="sizes"><div><small>'+t(UI.origSize)+'</small><b>'+fmtBytes(inSize)+'</b></div>'
     +'<div><small>'+t(UI.newSize)+'</small><b>'+fmtBytes(res.blob.size)+'</b></div>'
-    +(saved>0?'<div class="save"><small>'+(LANG==='ar'?'التوفير':'Saved')+'</small><b>-'+saved+'%</b></div>':'')
+    +(saved>0?'<div class="save"><small>'+(LANG==='ar'?'التوفير':'Saved')+'</small><b>'+saved+'%</b></div>':'')
     +(res.zipCount?'<div><small>'+(LANG==='ar'?'عدد الملفات':'Files')+'</small><b>'+res.zipCount+'</b></div>':'')
     +'</div><div class="actrow"><button class="btn btn-ok" id="dl"><i data-lucide="download"></i>'+t(UI.download)+'</button>'
     +'<button class="btn btn-ghost" id="again"><i data-lucide="refresh-cw"></i>'+t(UI.another)+'</button></div>';
@@ -2179,7 +2218,16 @@ function urlDLEngine(x,stage){
   chain.push(function(){return provCobalt(u);});
   var ci=0,lastErr='';
   function runChain(){
-   if(ci>=chain.length)return failCard(LANG==='ar'?'تعذر تجهيز روابط التحميل':'Could not prepare download links',lastErr?(LANG==='ar'?'تفاصيل المحاولات: ':'Attempt details: ')+lastErr:null);
+   if(ci>=chain.length){
+    if(lastErr)console.warn('[adwati] downloader attempts:',lastErr);
+    var host='';try{host=new URL(u).hostname.replace(/^www\./,'');}catch(e){}
+    var noService=/youtube|youtu\.be|vimeo|dailymotion|twitter\.com|x\.com/i.test(u);
+    if(noService)return failCard(
+      LANG==='ar'?('الموقع ده ('+(host||'ده')+') مش مدعوم حاليًا'):('This site ('+(host||'this one')+') is not supported yet'),
+      LANG==='ar'?'الأداة شغالة مع تيك توك والروابط المباشرة للملفات. لو عندك رابط مباشر بينتهي بـ mp4 أو mp3 الصقه وهيتحمّل.':'The tool works with TikTok and direct file links (ending in mp4 or mp3). Paste one of those.');
+    return failCard(LANG==='ar'?'تعذر تجهيز روابط التحميل':'Could not prepare download links',
+      LANG==='ar'?'جرّب تاني بعد شوية. الخدمات المجانية اللي بتستخدمها الأداة بتتوقف من وقت للتاني.':'Try again in a little while. The free services this tool uses go down from time to time.');
+   }
    chain[ci++]().then(function(opts){
     hideProg();
     opts.forEach(addOpt);
@@ -2341,7 +2389,7 @@ function bAge(x,stage){
    [LANG==='ar'?'عيد ميلادك الجاي بعد':'Next birthday in',daysToNext+' '+(LANG==='ar'?'يوم':'days')]
   ];
   $('#out',stage).innerHTML='<div class="done"><div class="dhead"><i data-lucide="check-circle-2"></i>'+(LANG==='ar'?'تم الحساب':'Calculated')+'</div>'
-   +'<div class="ctrls">'+items.map(function(i){return '<div class="ctrl"><label>'+i[0]+'</label><input readonly value="'+esc(i[1])+'" style="font-weight:800;color:var(--pri)"></div>';}).join('')+'</div></div>';
+   +'<div class="ctrls">'+items.map(function(i){return '<div class="ctrl" style="min-width:0"><label>'+i[0]+'</label><input readonly value="'+esc(i[1])+'" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-weight:800;color:var(--pri);text-align:start"></div>';}).join('')+'</div></div>';
   paintIcons();
  });
 }
@@ -2415,9 +2463,13 @@ function bCalcSci(x,stage){
    if(v==='='){
     try{
      var js=expr.replace(/÷/g,'/').replace(/×/g,'*').replace(/−/g,'-').replace(/π/g,'Math.PI')
+      .replace(/\^/g,'**')
       .replace(/√\(/g,'Math.sqrt(').replace(/√/g,'Math.sqrt')
       .replace(/sin\(/g,'Math.sin(').replace(/cos\(/g,'Math.cos(').replace(/tan\(/g,'Math.tan(')
       .replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');
+     var op=(js.match(/\(/g)||[]).length,cl=(js.match(/\)/g)||[]).length;
+     while(cl<op){js+=')';cl++;}
+     js=js.replace(/(\d|\))(?=Math\.(PI|sqrt|sin|cos|tan))/g,'$1*').replace(/\)\(/g,')*(');
      var r=Function('"use strict";return ('+js+')')();
      if(r===undefined||isNaN(r))throw 0;
      expr=String(Math.round(r*1e10)/1e10);
@@ -2621,7 +2673,7 @@ function bSTT(x,stage){
 }
 /* ============ صفحات ثابتة ============ */
 var STATIC={
- about:{t:{ar:'من نحن',en:'About'},h:function(){return '<p>'+(LANG==='ar'?'أدواتي منصة عربية تجمع كل الأدوات الرقمية اليومية في مكان واحد: تحويل الصور، معالجة PDF، تحرير الفيديو والصوت، أدوات النصوص، رموز QR، ومولدات آمنة.':'Adawati is an Arabic-first platform gathering every daily digital tool in one place.')+'</p><h3>'+(LANG==='ar'?'فلسفتنا':'Our philosophy')+'</h3><p>'+(LANG==='ar'?'نؤمن أن ملفاتك تخصك وحدك، لذلك بُنيت كل أداة لتعمل محليًا داخل متصفحك دون رفع أي ملف إلى أي خادم. النتيجة: سرعة فورية وخصوصية مطلقة.':'Your files belong to you alone. Every tool runs locally in your browser — nothing is ever uploaded.')+'</p>';}},
+ about:{t:{ar:'من نحن',en:'About'},h:function(){return '<p>'+(LANG==='ar'?'أدواتي منصة عربية تجمع كل الأدوات الرقمية اليومية في مكان واحد: تحويل الصور، معالجة PDF، تحرير الفيديو والصوت، أدوات النصوص، رموز QR، ومولدات آمنة.':'Adawati is an Arabic-first platform gathering every daily digital tool in one place.')+'</p><h3>'+(LANG==='ar'?'فلسفتنا':'Our philosophy')+'</h3><p>'+(LANG==='ar'?'نؤمن أن ملفاتك تخصك وحدك، لذلك بُنيت كل أداة لتعمل محليًا داخل متصفحك دون رفع أي ملف إلى أي خادم. النتيجة: سرعة فورية وخصوصية مطلقة.':'Your files belong to you alone. Every tool runs locally in your browser — nothing is ever uploaded.')+'</p><h3>'+(LANG==='ar'?'المطوّر':'Developer')+'</h3><p>'+(LANG==='ar'?'صُنع وطُوِّر هذا الموقع بواسطة محمد عادل الرويني.':'This site is built and developed by Mohammed Adel Elrewiny.')+'</p>';}},
  privacy:{t:{ar:'سياسة الخصوصية',en:'Privacy Policy'},h:function(){return '<p>'+(LANG==='ar'?'نحن لا نجمع ملفاتك ولا نحتفظ بها. جميع عمليات المعالجة تتم داخل متصفحك ولا تُرسل إلى أي خادم.':'We do not collect or retain your files. All processing happens in your browser.')+'</p><h3>'+(LANG==='ar'?'ما نجمعه':'What we collect')+'</h3><p>'+(LANG==='ar'?'لا شيء إطلاقًا من ملفاتك. نحفظ محليًا تفضيلاتك فقط (اللغة والمظهر) في متصفحك.':'Only your preferences (language and theme) are stored locally.')+'</p><h3>'+(LANG==='ar'?'الملفات':'Files')+'</h3><p>'+(LANG==='ar'?'تُقرأ الملفات في الذاكرة المؤقتة فقط وتُحذف تلقائيًا عند إغلاق الصفحة أو معالجة ملف آخر.':'Files are read in memory only and discarded when you close the page.')+'</p>';}},
  terms:{t:{ar:'شروط الاستخدام',en:'Terms of Service'},h:function(){return '<p>'+(LANG==='ar'?'باستخدامك المنصة فأنت توافق على استخدام الأدوات لأغراض مشروعة فقط، وعدم معالجة أو تنزيل محتوى ينتهك حقوق الآخرين أو شروط المنصات.':'By using the platform you agree to use the tools for lawful purposes only, and not to process or download content that violates others rights or platform terms.')+'</p><p>'+(LANG==='ar'?'تُقدَّم الخدمة مجانًا كما هي، ولا نتحمل مسؤولية أي فقدان للبيانات — يُرجى الاحتفاظ بنسخة من ملفاتك الأصلية دائمًا.':'The service is provided free as is; always keep copies of your originals.')+'</p>';}},
  contact:{t:{ar:'اتصل بنا',en:'Contact'},h:function(){return '<p>'+(LANG==='ar'?'نسعد بسماعك — اقتراحات الأدوات الجديدة والبلاغات التقنية:':'We would love to hear from you:')+'</p><div class="actrow"><a class="btn btn-pri" href="mailto:3del240@gmail.com"><i data-lucide="mail"></i>3del240@gmail.com</a></div>';}}
@@ -2632,7 +2684,7 @@ function navLinks(){return NAV.map(function(n){return '<a href="'+n[0]+'">'+t(UI
 function footerLinks(){
  $('#fcol1').innerHTML='<a href="#/">'+t(UI.nav_home)+'</a><a href="#/tools">'+t(UI.nav_tools)+'</a><a href="#/about">'+t(UI.nav_about)+'</a><a href="#/faq">'+t(UI.nav_faq)+'</a>';
  $('#fcol2').innerHTML='<a href="#/privacy">'+t(UI.nav_privacy)+'</a><a href="#/terms">'+t(UI.nav_terms)+'</a><a href="#/contact">'+t(UI.nav_contact)+'</a>';
- $('#fcol3').innerHTML=Object.keys(CATS).map(function(c){return '<a href="#/tools">'+t(CATS[c].n)+'</a>';}).join('');
+ $('#fcol3').innerHTML=Object.keys(CATS).map(function(c){return '<a href="#/tools/'+c+'">'+t(CATS[c].n)+'</a>';}).join('');
 }
 function setMeta(title,desc){
  document.title=title;
@@ -2643,14 +2695,19 @@ function route(){
  try{doRoute();}
  catch(e){
   console.error(e);
-  $('#app').innerHTML='<div class="wrap statpage"><div class="done" style="border-color:var(--err)"><div class="dhead" style="color:var(--err)"><i data-lucide="circle-alert"></i>'+t(UI.errGeneric)+'</div><p style="font-family:monospace;font-size:12px;direction:ltr;text-align:left">'+esc(e.message)+'</p></div></div>';
+  $('#app').innerHTML='<div class="wrap statpage"><div class="done" style="border-color:var(--err)"><div class="dhead" style="color:var(--err)"><i data-lucide="circle-alert"></i>'+t(UI.errGeneric)+'</div></div>';
   paintIcons();
  }
+}
+function routePath(){
+ if(location.hash)return location.hash.replace(/^#\/?/,'').replace(/\/$/,'');
+ var m=location.pathname.match(/^\/tools\/([A-Za-z0-9_-]+)\/?$/);
+ return m?('tools/'+m[1]):'';
 }
 function doRoute(){
  if(currentAbort)currentAbort.abort();
  if(activeScanStop){try{activeScanStop();}catch(e){}activeScanStop=null;}
- var h=location.hash.replace(/^#\/?/,'').replace(/\/$/,'');
+ var h=routePath();
  var app=$('#app');
  var title,desc;
  if(h.indexOf('tools/')===0&&TMAP[h.slice(6)]){
@@ -2672,6 +2729,16 @@ function doRoute(){
  }else if(h==='faq'){
   title=t(UI.nav_faq)+' — أدواتي';desc='FAQ';
   app.innerHTML='<div class="wrap statpage"><h1 class="ruqaa">'+t(UI.nav_faq)+'</h1><div>'+UI.faq.map(function(f){return '<details><summary>'+t(f.q)+'<i data-lucide="plus" class="pl"></i></summary><div class="ans">'+t(f.a)+'</div></details>';}).join('')+'</div></div>';
+ }else if(h==='tools'||h.indexOf('tools/')===0){
+  var fcat=h.indexOf('tools/')===0?h.slice(6):'';
+  if(fcat&&!CATS[fcat])fcat='';
+  title=((fcat?t(CATS[fcat].n):(LANG==='ar'?'كل الأدوات':'All Tools')))+' — أدواتي';
+  desc=(LANG==='ar'?'كل أدوات أدواتي في مكان واحد.':'All Adawati tools in one place.');
+  app.innerHTML=toolsIndexHTML(fcat);
+ }else if(h==='categories'){
+  title=t(UI.nav_cats)+' — أدواتي';
+  desc=(LANG==='ar'?'تصفح أدوات أدواتي حسب الفئة.':'Browse Adawati tools by category.');
+  app.innerHTML=catsIndexHTML();
  }else{
   title=(LANG==='ar')?'أدواتي — كل أدواتك الرقمية في مكان واحد':'Adawati — All Your Tools in One Place';
   desc=(LANG==='ar')?'حوّل، اضغط، عدّل، واستخرج ملفاتك بسهولة وسرعة من مكان واحد.':'Convert, compress, edit and transform your files quickly and easily.';
