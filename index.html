@@ -283,6 +283,15 @@ footer{border-top:1px solid var(--line);margin-top:56px;background:var(--card)}
 #rateModal .star.on{color:#f5b301;transform:scale(1.08)}
 #rateModal .star:hover{transform:scale(1.15)}
 </style>
+<style id="seocss">
+.seo{margin-top:4px}
+.seo .lead{color:var(--tx2);font-size:15.5px;line-height:1.95;margin:0 0 4px;max-width:900px}
+.seo h3{font-size:17px;font-weight:800;margin:24px 0 10px;color:var(--tx)}
+.seo ol{margin:0;padding-inline-start:20px;color:var(--tx2);font-size:15px;line-height:1.95;max-width:900px}
+.seo ol li{margin-bottom:7px}
+.seo .faq{max-width:900px;margin-top:2px}
+@media(max-width:640px){.seo .lead,.seo ol{font-size:14.5px}.seo h3{font-size:16px;margin:20px 0 8px}}
+</style>
 </head>
 <body>
 <div id="bootErr"></div>
@@ -1642,6 +1651,131 @@ function wireHome(){
 }
 /* ============ صفحة الأداة ============ */
 var currentAbort=null,activeScanStop=null;
+
+/* ============ محتوى صفحات الأدوات (SEO) ============ */
+var SEOC={
+'age-calculator':{
+ ar:{t:'عن حاسبة العمر',
+  intro:'حاسبة العمر بتقولك عمرك بالسنين والشهور والأيام، وتحوّله للتقويم الهجري، وتعرّفك كمان اليوم اللي اتولدت فيه وباقي كام يوم على عيد ميلادك الجاي. بتنفع لو محتاج تاريخ ميلادك بالظبط في ورقة أو استمارة، أو بتتابع عمر طفل، أو بتحسب مدة عقد أو خدمة.',
+  steps:['اكتب تاريخ ميلادك في خانة "تاريخ الميلاد" أو اختاره من التقويم.',
+   'اضغط زرار "احسب".',
+   'هتلاقي عمرك بالميلادي والهجري، وإجمالي الأيام والأسابيع والساعات، واليوم اللي اتولدت فيه.',
+   'شوف كام يوم باقي على عيد ميلادك الجاي عشان تخطّط للاحتفال.'],
+  faq:[['هل العمر الهجري مضبوط 100%؟','العمر الهجري تقريبي، لأن السنة الهجرية أقصر من الميلادية بحوالي 11 يوم والفرق بيتراكم مع السنين. لو محتاج تاريخ هجري رسمي، راجعه مع التقويم أو الجهة اللي بتطلب منك الورقة.'],
+   ['هل تاريخ ميلادي بيتحفظ في الموقع؟','لأ. الحساب كله بيحصل جوه المتصفح، وتاريخ ميلادك مبيتبعتش لأي سيرفر ومش بيتخزن عندنا.'],
+   ['ليه عيد ميلادي الجاي بيتحسب بالأيام؟','لأن الفرق بين النهارده والذكرى الجاية بيوضّح لك الوقت الباقي بدقة، سواء عايز تجهّز مفاجأة أو تعرف عمرك بالظبط في يوم معيّن.']]},
+ en:{t:'About the age calculator',
+  intro:'The age calculator gives your age in years, months and days, converts it to the Hijri calendar, and shows the weekday you were born on and how many days are left until your next birthday. It helps when a form asks for your exact age, when you are tracking a child growing up, or when you need the length of a contract or a period of service.',
+  steps:['Enter your date of birth or pick it from the calendar.',
+   'Press "Calculate".',
+   'Read your age in Gregorian and Hijri years, plus total days, weeks and hours and the day you were born.',
+   'Check the days left until your next birthday.'],
+  faq:[['Is the Hijri age exact?','It is approximate. A Hijri year is about 11 days shorter than a Gregorian year, and the gap grows over time. For an official Hijri date, confirm it with the authority that asked for it.'],
+   ['Is my birth date stored?','No. Everything is calculated inside your browser and nothing is sent to a server.'],
+   ['Why show the days until my next birthday?','It shows exactly how much time is left, which is handy for planning a celebration or knowing your age on a specific date.']]}},
+
+'merge-pdf':{
+ ar:{t:'عن دمج ملفات PDF',
+  intro:'أداة دمج ملفات PDF بتضم ملفين أو أكتر في ملف واحد بالترتيب اللي تختاره. بتفيد لما تجمّع أوراق تقديم، أو فواتير شهر كامل، أو ملازم ومحاضرات في ملف واحد سهل تبعته أو تطبعه.',
+  steps:['اختار ملفات PDF اللي عايز تدمجها، أو اسحبهم على المربع.',
+   'رتّب الملفات بالترتيب اللي تحبه، وامسح أي ملف مش محتاجه.',
+   'اضغط "ادمج" واستنى ثواني لحد ما العملية تخلص.',
+   'نزّل الملف الناتج على جهازك.'],
+  faq:[['أقصى حجم للملفات إيه؟','الأداة شغالة جوه المتصفح، فالحجم اللي تقدر تشتغل عليه بيعتمد على ذاكرة جهازك. لو الملفات كبيرة جدًا، ادمجهم على مرحلتين.'],
+   ['هل الترتيب اللي ظاهر هو ترتيب الملف النهائي؟','أيوه. القايمة اللي بتشوفها هي نفس ترتيب الصفحات في الملف الناتج، وتقدر تغيّره قبل الضغط على "ادمج".'],
+   ['هل الملفات بتترفع على الإنترنت؟','لأ. الدمج بيحصل على جهازك والملفات مابتسيبش المتصفح.']]},
+ en:{t:'About merging PDF files',
+  intro:'This tool combines two or more PDF files into one document in the order you choose. It is useful for assembling an application pack, a month of invoices, or lecture notes into a single file that is easy to send or print.',
+  steps:['Choose the PDF files or drop them onto the box.',
+   'Reorder them and remove anything you do not need.',
+   'Press "Merge" and wait a few seconds.',
+   'Download the combined file.'],
+  faq:[['What is the size limit?','The tool runs in your browser, so the limit depends on your device memory. For very large files, merge them in two passes.'],
+   ['Is the order I see the final order?','Yes, the list order is the order of pages in the result, and you can change it before merging.'],
+   ['Are files uploaded anywhere?','No, merging happens on your device.']]}},
+
+'image-compressor':{
+ ar:{t:'عن ضغط الصور',
+  intro:'ضاغط الصور بيقلل حجم الصورة عشان ترفعها أسرع أو تبعتها من غير ما تاخد مساحة كبيرة، مع الحفاظ على شكل مقبول للعين. بيشتغل مع JPG وPNG وWebP، وبيوريك الحجم قبل وبعد عشان تقرر.',
+  steps:['ارفع صورة أو أكتر من جهازك.',
+   'اختار مستوى الضغط المناسب لاستخدامك.',
+   'اضغط "اضغط" واستنى المعالجة.',
+   'نزّل النسخة الأخف وقارن الحجم بنفسك.'],
+  faq:[['هل الضغط بيبوّظ الجودة؟','الضغط بيشيل تفاصيل دقيقة العين مش بتهتم بيها في أغلب الصور. لو الصورة فيها نص صغير أو تصميم دقيق، اختار مستوى ضغط أقل.'],
+   ['ليه حجم الصورة بيزيد أحيانًا؟','بعض الصور بتكون مضغوطة أصلاً بأفضل شكل، فأي إعادة ضغط ممكن تزوّد الحجم شوية. ساعتها سيب النسخة الأصغر.'],
+   ['الصورة بتترفع على سيرفر؟','لأ، الضغط بيحصل جوه المتصفح على جهازك.']]},
+ en:{t:'About compressing images',
+  intro:'The image compressor shrinks a picture so it uploads faster or takes less space, while keeping it looking fine to the eye. It handles JPG, PNG and WebP and shows you the size before and after.',
+  steps:['Upload one or more images.',
+   'Pick a compression level that fits your use.',
+   'Press "Compress" and wait for processing.',
+   'Download the lighter file and compare the size.'],
+  faq:[['Does compression ruin quality?','It removes fine detail most eyes ignore. If the image has small text or fine design, choose a lower compression level.'],
+   ['Why does the file sometimes get bigger?','Some images are already well compressed, so re-encoding can add a little. Keep the smaller version in that case.'],
+   ['Is the image uploaded?','No, everything runs in your browser.']]}},
+
+'video-to-mp3':{
+ ar:{t:'عن تحويل الفيديو إلى MP3',
+  intro:'الأداة دي بتفصل الصوت من الفيديو وتنزّله ملف MP3 تقدر تسمعه في أي مشغل أو على الموبايل. مفيدة لما تحب تسمع محاضرة أو أغنية أو تسجيل من غير ما تشغّل الفيديو وتاكل بطارية وبيانات.',
+  steps:['ارفع ملف الفيديو (MP4 أو MOV أو MKV وغيرها).',
+   'استنى لحد ما يقرا مدة الفيديو وحجمه.',
+   'اضغط "حوّل" واتركه لحد ما يخلص.',
+   'نزّل ملف MP3 على جهازك.'],
+  faq:[['أقصى مدة للفيديو؟','التحويل بيحصل على جهازك، فالمدة اللي تقدر عليها بتعتمد على قوة الجهاز. الفيديوهات الطويلة جدًا ممكن تاخد وقت أو تفشل على الأجهزة الضعيفة.'],
+   ['جودة الصوت إيه؟','بيطلع MP3 بجودة قريبة من الصوت الأصلي في الفيديو، من غير معالجة إضافية.'],
+   ['هل الفيديو بيترفع على سيرفر؟','لأ، التحويل كله جوه المتصفح.']]},
+ en:{t:'About converting video to MP3',
+  intro:'This tool pulls the audio out of a video and gives you an MP3 you can play anywhere. It is useful when you want to listen to a lecture, a song or a recording without keeping the video open and burning battery and data.',
+  steps:['Upload a video file (MP4, MOV, MKV and more).',
+   'Wait until its duration and size are read.',
+   'Press "Convert" and let it finish.',
+   'Download the MP3.'],
+  faq:[['How long can the video be?','Conversion runs on your device, so it depends on your hardware. Very long videos can be slow or fail on weak devices.'],
+   ['What audio quality do I get?','An MP3 close to the original audio in the video, with no extra processing.'],
+   ['Is the video uploaded?','No, conversion happens in your browser.']]}},
+
+'qr-generator':{
+ ar:{t:'عن مولّد رمز QR',
+  intro:'مولّد QR بيحوّل أي رابط أو نص لرمز مربّع تقدر تصوّره وتستخدمه في مطبوع أو كارت أو إعلان، والناس تمسحه بكاميرا الموبايل. الرمز بيتولد جوه المتصفح وبيتحمّل صورة جاهزة للاستخدام.',
+  steps:['اكتب الرابط أو النص اللي عايز تحوّله.',
+   'اضغط "ولّد".',
+   'شوف الرمز اللي ظهر واتأكد إنه واضح.',
+   'نزّل الصورة واستخدمها في التصميم أو الطباعة.'],
+  faq:[['هل الرمز بيبطل بعد فترة؟','لأ. الرمز ثابت ومربوط بالنص اللي كتبته، ومش محتاج سيرفر عشان يشتغل.'],
+   ['إيه أحسن مقاس للطباعة؟','خلي عرض الرمز 2 سم على الأقل، واسيبه على خلفية بيضاء حواليه عشان الكاميرا تقراه بسهولة.'],
+   ['لو النص طويل جدًا؟','الرموز بتشيل كمية نص محدودة. لو الرابط طويل، استخدم رابط مختصر الأول وبعدها ولّد الرمز.']]},
+ en:{t:'About the QR generator',
+  intro:'The QR generator turns a link or a piece of text into a square code you can print on a flyer, a card or an ad and let people scan with a phone camera. The code is generated in your browser and downloads as an image.',
+  steps:['Type the link or text you want to encode.',
+   'Press "Generate".',
+   'Check the code is clear and complete.',
+   'Download the image for design or print.'],
+  faq:[['Do the codes expire?','No. The code is static and tied to your text, with no server needed.'],
+   ['What size should I print?','Keep it at least 2 cm wide with a white margin around it so cameras read it easily.'],
+   ['What if my text is long?','Codes hold a limited amount of text. For a long URL, shorten it first and then generate.']]}}
+};
+function seoBlock(x){
+ var c=SEOC[x.id]; if(!c)return '';
+ var L=(LANG==='ar')?c.ar:c.en;
+ return '<section class="block seo">'
+  +'<div class="sechead"><h2 class="ruqaa" style="font-size:23px">'+L.t+'</h2><div class="rule"></div></div>'
+  +'<p class="lead">'+L.intro+'</p>'
+  +'<h3>'+(LANG==='ar'?'خطوات الاستخدام':'How to use it')+'</h3>'
+  +'<ol>'+L.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol>'
+  +'<h3>'+(LANG==='ar'?'أسئلة شائعة':'Common questions')+'</h3>'
+  +'<div class="faq">'+L.faq.map(function(f){return '<details><summary>'+f[0]+'<i data-lucide="plus" class="pl"></i></summary><div class="ans">'+f[1]+'</div></details>';}).join('')+'</div>'
+  +'</section>';
+}
+function setCanonical(h){
+ var base='https://adwati-v.vercel.app';
+ var p='/';
+ if(h&&h.indexOf('tools/')===0&&TMAP[h.slice(6)])p='/tools/'+h.slice(6);
+ else if(h==='tools')p='/tools';
+ var l=document.querySelector('link[rel=canonical]');
+ if(!l){l=document.createElement('link');l.rel='canonical';document.head.appendChild(l);}
+ l.href=base+p;
+}
+
 function toolHTML(x){
  var name=(LANG==='ar')?x.ar.name:x.en.name;
  var desc=(LANG==='ar')?x.ar.desc:x.en.desc;
@@ -1651,6 +1785,7 @@ function toolHTML(x){
   +'<div class="toolhead"><div class="tico '+CATS[x.cat].c+'"><i data-lucide="'+x.icon+'"></i></div>'
   +'<div><h1 class="ruqaa">'+name+'</h1><p>'+desc+'</p></div></div>'
   +'<div class="panel" id="stage"></div>'
+  +seoBlock(x)
   +(related.length?'<section class="block"><div class="sechead"><h2 class="ruqaa" style="font-size:23px">'+(LANG==='ar'?'أدوات ذات صلة':'Related tools')+'</h2><div class="rule"></div></div><div class="tools-grid">'+related.map(toolCard).join('')+'</div></section>':'')
   +'</div>';
 }
@@ -2746,6 +2881,7 @@ function doRoute(){
   wireHome();
  }
  setMeta(title,desc);
+ setCanonical(h);
  window.scrollTo(0,0);
  $('#mnav').classList.remove('open');
  paintIcons();
