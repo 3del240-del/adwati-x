@@ -866,6 +866,13 @@ function recordVideo(file,opts){
     if(end-start<0.2)end=Math.min(dur,start+0.2);
     var vw=v.videoWidth,vh=v.videoHeight;
     var W=Math.round(opts.width||vw),H=Math.round(opts.height||(opts.width?vh/vw*opts.width:vh));
+    /* سقف افتراضي للدقة لما المستخدم مبيحددهاش: الفيديو 4K بيتصغّر لـ1080p
+       عشان كانبياس الرسم على الموبايل ميتقلش (4x شغل أقل لكل فريم) */
+    if(!opts.allowBig){
+     var maxEdge=opts.maxEdge||1920;
+     var longEdge=Math.max(W,H);
+     if(longEdge>maxEdge){var k=maxEdge/longEdge;W=Math.round(W*k);H=Math.round(H*k);}
+    }
     W-=W%2;H-=H%2;
     var cv=document.createElement('canvas');cv.width=W;cv.height=H;
     var cx=cv.getContext('2d');
@@ -893,6 +900,10 @@ function recordVideo(file,opts){
      rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
      rec.onstop=function(){
       if(opts.signal)opts.signal.removeEventListener('abort',onAbort);
+      /* تحرير الذاكرة: نقفل تراكات الستريم ونفضّي الكانفس والفيديو */
+      try{stream.getTracks().forEach(function(tr){try{tr.stop();}catch(e2){}});}catch(e){}
+      try{cv.width=0;cv.height=0;}catch(e){}
+      try{v.removeAttribute('src');v.load();}catch(e){}
       URL.revokeObjectURL(url);try{actx&&actx.close();}catch(e){}
       if(cancelled)return reject({cancelled:true});
       if(!chunks.length)return reject(new Error('empty'));
@@ -902,7 +913,7 @@ function recordVideo(file,opts){
       rec.start(250);
       return v.play().catch(function(){v.muted=true;return v.play();});
      }).then(function(){
-      var lastT=-1,lastMove=performance.now(),warned=false;
+      var lastT=-1,lastMove=performance.now(),warned=false,lastDraw=-1,lastProg=0;
       (function loop(){
        if(v.ended||v.currentTime>=end-.02){try{v.pause();}catch(e){}if(rec.state!=='inactive')rec.stop();return;}
        if(cancelled)return;
@@ -914,8 +925,10 @@ function recordVideo(file,opts){
         if(rec.state!=='inactive')rec.stop();
         return;
        }
-       cx.drawImage(v,0,0,W,H);
-       if(opts.onProgress)opts.onProgress(Math.min(1,(v.currentTime-start)/Math.max(.1,end-start)));
+       /* نرسم بس لما يكون فيه فريم جديد فعلاً، والتقدم يتحدّث كل ~150ms مش كل فريم */
+       if(v.currentTime>lastDraw+.004){lastDraw=v.currentTime;cx.drawImage(v,0,0,W,H);}
+       var pr=Math.min(1,(v.currentTime-start)/Math.max(.1,end-start));
+       if(opts.onProgress&&(pr>=1||now-lastProg>150)){lastProg=now;opts.onProgress(pr);}
        requestAnimationFrame(loop);
       })();
      }).catch(function(){URL.revokeObjectURL(url);reject(new Error('codec-not-supported'));});
@@ -1414,7 +1427,7 @@ function runVideoResize(c){
  return waitMeta(v).then(function(){
   var W=+c.get('w'),H=Math.round(W*(v.videoHeight/v.videoWidth));
   URL.revokeObjectURL(v.src);
-  return recordVideo(c.file,{width:W,height:H,onProgress:c.progress,signal:c.signal});
+  return recordVideo(c.file,{width:W,height:H,allowBig:true,onProgress:c.progress,signal:c.signal});
  }).then(function(b){return{blob:b,name:swapExt(c.file.name,'webm'),video:true};});
 }
 function runVideoGif(c){
