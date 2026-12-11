@@ -291,7 +291,14 @@ footer{border-top:1px solid var(--line);margin-top:56px;background:var(--card)}
 .seo .faq{max-width:900px;margin-top:2px}
 @media(max-width:640px){.seo .lead,.seo ol{font-size:14.5px}.seo h3{font-size:16px;margin:20px 0 8px}}
 </style>
-<link rel="canonical" href="https://adwati-v.vercel.app/tools/video-to-gif"></head>
+<link rel="canonical" href="https://adwati-v.vercel.app/tools/video-to-gif">
+<style id="rvCss">
+/* أدواتي — ظهور المحتوى أثناء التمرير (scroll reveal). الإخفاء بيتضاف من reveal.js بس، فلو الجافاسكريبت وقف كل حاجة بتظهر عادي */
+html.rv-on [data-rv]{opacity:0;transform:translate3d(0,16px,0);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1);transition-delay:var(--rv-d,0ms)}
+html.rv-on [data-rv].rv-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.rv-on [data-rv]{opacity:1;transform:none;transition:none}}
+</style>
+</head>
 <body>
 <div id="bootErr"></div>
 <noscript><div style="background:#d23b3b;color:#fff;padding:14px 22px">هذه الصفحة تحتاج تفعيل JavaScript — This page requires JavaScript.</div></noscript>
@@ -2899,4 +2906,5 @@ if('serviceWorker' in navigator){
 </script>
 
 
+<script src="/assets/reveal.js" defer></script>
 </body></html>
