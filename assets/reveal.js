@@ -122,3 +122,30 @@
     new MutationObserver(schedule).observe(app, { childList: true });
   }
 })();
+
+/* لمسة الإصبع على كروت الأدوات — ضمانة إن الضغطة تبان على كل الموبايلات،
+   مش بس اللي بتدعم :active على اللمس. إضافة كلاس مؤقت بس، مفيش أي تغيير في السلوك. */
+(function () {
+  if (!('ontouchstart' in window) || !document.addEventListener) return;
+  var cur = null, timer = null, sx = 0, sy = 0;
+  function clear() {
+    if (cur) { cur.classList.remove('pressed'); cur = null; }
+    if (timer) { clearTimeout(timer); timer = null; }
+  }
+  document.addEventListener('touchstart', function (e) {
+    var t = e.touches && e.touches[0];
+    var el = e.target && e.target.closest ? e.target.closest('.tcard') : null;
+    if (!el || !t) { clear(); return; }
+    clear();
+    cur = el; sx = t.clientX; sy = t.clientY;
+    el.classList.add('pressed');
+    timer = setTimeout(clear, 600);
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    var t = e.touches && e.touches[0];
+    if (!cur || !t) return;
+    if (Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10) clear();
+  }, { passive: true });
+  document.addEventListener('touchend', function () { setTimeout(clear, 70); }, { passive: true });
+  document.addEventListener('touchcancel', clear, { passive: true });
+})();

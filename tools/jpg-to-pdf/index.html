@@ -298,6 +298,31 @@ html.rv-on [data-rv]{opacity:0;transform:translate3d(0,16px,0);transition:opacit
 html.rv-on [data-rv].rv-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html.rv-on [data-rv]{opacity:1;transform:none;transition:none}}
 </style>
+
+<style id="cardFx">
+/* أدواتي — حركة كروت الأدوات مع الهوفر واللمس */
+.tcard{transition:transform .18s cubic-bezier(.22,.61,.36,1),box-shadow .18s ease,border-color .18s ease;-webkit-tap-highlight-color:transparent}
+.tcard .tico{transition:transform .18s cubic-bezier(.22,.61,.36,1)}
+.tcard .tico i[data-lucide]{transition:transform .18s ease}
+/* موبايل: مفيش هوفر، فيه ضغطة */
+@media (hover:none){
+ .tcard:hover{transform:none;box-shadow:none;border-color:var(--line)}
+}
+/* ديسكتوب: رفعة خفيفة + ظل + تكبير بسيط + حركة الأيقونة */
+@media (hover:hover) and (pointer:fine){
+ .tcard:hover{transform:translateY(-4px) scale(1.015);box-shadow:var(--sh-hi);border-color:color-mix(in srgb,var(--pri) 40%,var(--line))}
+ .tcard:hover .tico{transform:translateY(-2px) scale(1.06)}
+ .tcard:hover .tico i[data-lucide]{transform:rotate(-4deg)}
+}
+/* ضغطة الإصبع */
+.tcard:active,.tcard.pressed{transform:translateY(0) scale(.985);box-shadow:0 2px 6px rgba(27,36,64,.10);transition-duration:.09s}
+.tcard:active .tico,.tcard.pressed .tico{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){
+ .tcard,.tcard .tico,.tcard .tico i[data-lucide]{transition:none}
+ .tcard:hover,.tcard:active,.tcard.pressed{transform:none}
+ .tcard:hover .tico,.tcard:active .tico,.tcard.pressed .tico,.tcard:hover .tico i[data-lucide]{transform:none}
+}
+</style>
 </head>
 <body>
 <div id="bootErr"></div>
