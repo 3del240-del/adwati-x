@@ -301,48 +301,29 @@ html.rv-on [data-rv].rv-in{opacity:1;transform:none}
 
 <style id="cardFx">
 /* أدواتي — حركة كروت الأدوات: هوفر على الديسكتوب، ضغطة على الموبايل */
-.tcard{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;
- transition:transform .22s cubic-bezier(.22,.61,.36,1),box-shadow .22s cubic-bezier(.22,.61,.36,1),border-color .22s ease}
-.tcard .tico{transition:transform .22s cubic-bezier(.22,.61,.36,1),box-shadow .22s ease}
-.tcard .tico i[data-lucide]{transition:transform .22s cubic-bezier(.22,.61,.36,1)}
-/* لمعة بتمر على الكارت مرة واحدة */
-.tcard::after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;opacity:0;
- background:linear-gradient(105deg,transparent 34%,color-mix(in srgb,var(--pri) 26%,transparent) 43%,rgba(255,255,255,.9) 50%,color-mix(in srgb,var(--pri) 26%,transparent) 57%,transparent 66%);
- transform:translateX(-150%) skewX(-12deg)}
-[data-theme="dark"] .tcard::after{background:linear-gradient(105deg,transparent 34%,color-mix(in srgb,var(--pri) 22%,transparent) 44%,rgba(255,255,255,.5) 50%,color-mix(in srgb,var(--pri) 22%,transparent) 56%,transparent 66%)}
-[dir="rtl"] .tcard::after{transform:translateX(150%) skewX(12deg)}
-@keyframes adwShine{0%{opacity:0;transform:translateX(-150%) skewX(-12deg)}18%{opacity:.95}100%{opacity:0;transform:translateX(150%) skewX(-12deg)}}
-@keyframes adwShineRtl{0%{opacity:0;transform:translateX(150%) skewX(12deg)}18%{opacity:.95}100%{opacity:0;transform:translateX(-150%) skewX(12deg)}}
-@keyframes adwBob{0%,100%{transform:translateY(-3px) scale(1.18) rotate(-10deg)}50%{transform:translateY(-8px) scale(1.22) rotate(-4deg)}}
-@keyframes adwRipple{to{transform:scale(1);opacity:0}}
-/* موبايل: مفيش هوفر، فيه ضغطة */
+.tcard{position:relative;-webkit-tap-highlight-color:transparent;
+ transition:transform .2s cubic-bezier(.22,.61,.36,1),box-shadow .2s ease,border-color .2s ease}
+.tcard .tico{transition:transform .2s cubic-bezier(.22,.61,.36,1)}
+/* موبايل: مفيش هوفر */
 @media (hover:none){
  .tcard:hover{transform:none;box-shadow:none;border-color:var(--line)}
 }
-/* ديسكتوب */
+/* ديسكتوب: رفعة وتكبير واضحين + ظل قوي + بوردر بلون الموقع */
 @media (hover:hover) and (pointer:fine){
- .tcard:hover{transform:translateY(-8px) scale(1.035);
-  box-shadow:0 30px 60px -22px color-mix(in srgb,var(--pri) 58%,transparent),0 14px 28px -16px rgba(27,36,64,.4);
-  border-color:color-mix(in srgb,var(--pri) 65%,var(--line))}
- .tcard:hover::after{animation:adwShine .8s cubic-bezier(.25,.6,.3,1) .03s 1 both}
- [dir="rtl"] .tcard:hover::after{animation-name:adwShineRtl}
- .tcard:hover .tico{transform:translateY(-3px) scale(1.18) rotate(-10deg);animation:adwBob 2.6s ease-in-out .35s infinite;box-shadow:0 12px 26px -10px color-mix(in srgb,var(--pri) 65%,transparent)}
- .tcard:hover .tico i[data-lucide]{transform:rotate(-6deg) scale(1.06)}
+ .tcard:hover{transform:translateY(-11px) scale(1.045);
+  box-shadow:0 26px 46px -16px rgba(27,36,64,.42),0 10px 20px -12px rgba(27,36,64,.26);
+  border-color:color-mix(in srgb,var(--pri) 60%,var(--line))}
+ .tcard:hover .tico{transform:scale(1.2)}
 }
 /* ضغطة الإصبع */
-.tcard:active,.tcard.pressed{transform:translateY(-1px) scale(.97);
- box-shadow:0 6px 16px -8px rgba(27,36,64,.35);border-color:color-mix(in srgb,var(--pri) 45%,var(--line));
- transition-duration:.12s}
-.tcard:active .tico,.tcard.pressed .tico{transform:scale(.9)}
-.adw-ripple{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);
- background:radial-gradient(circle,color-mix(in srgb,var(--pri) 34%,transparent) 0%,color-mix(in srgb,var(--pri) 12%,transparent) 55%,transparent 72%);
- animation:adwRipple .6s cubic-bezier(.2,.6,.3,1) forwards}
+.tcard:active,.tcard.pressed{transform:translateY(-2px) scale(.96);
+ box-shadow:0 8px 18px -10px rgba(27,36,64,.4);border-color:color-mix(in srgb,var(--pri) 55%,var(--line));
+ transition-duration:.1s}
+.tcard:active .tico,.tcard.pressed .tico{transform:scale(.94)}
 @media (prefers-reduced-motion:reduce){
- .tcard,.tcard .tico,.tcard .tico i[data-lucide]{transition:none}
+ .tcard,.tcard .tico{transition:none}
  .tcard:hover,.tcard:active,.tcard.pressed{transform:none}
- .tcard:hover::after,.tcard.pressed::after{animation:none;opacity:0}
- .tcard:hover .tico,.tcard:active .tico,.tcard.pressed .tico,.tcard:hover .tico i[data-lucide]{transform:none;animation:none}
- .adw-ripple{display:none}
+ .tcard:hover .tico,.tcard:active .tico,.tcard.pressed .tico{transform:none}
 }
 </style>
 </head>
