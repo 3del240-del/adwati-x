@@ -1,6 +1,6 @@
 /* أدواتي — Service Worker */
-var CACHE='adwati-v8';
-var SHELL=['./','./index.html','./manifest.json','./icon-128.png','./icon-512.png','./assets/reveal.js'];
+var CACHE='adwati-v9';
+var SHELL=['./','./index.html','./manifest.json','./icon-128.png','./icon-512.png','./assets/reveal.js','./assets/editor.js'];
 
 self.addEventListener('install',function(e){
   e.waitUntil(
