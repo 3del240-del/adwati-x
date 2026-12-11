@@ -124,14 +124,31 @@
 })();
 
 /* لمسة الإصبع على كروت الأدوات — ضمانة إن الضغطة تبان على كل الموبايلات،
-   مش بس اللي بتدعم :active على اللمس. إضافة كلاس مؤقت بس، مفيش أي تغيير في السلوك. */
+   مش بس اللي بتدعم :active على اللمس. بتضيف كلاس مؤقت + دايرة ضوء من مكان الإصبع. */
 (function () {
   if (!('ontouchstart' in window) || !document.addEventListener) return;
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
   var cur = null, timer = null, sx = 0, sy = 0;
+
   function clear() {
     if (cur) { cur.classList.remove('pressed'); cur = null; }
     if (timer) { clearTimeout(timer); timer = null; }
   }
+
+  function ripple(el, x, y) {
+    if (reduce) return;
+    var r = el.getBoundingClientRect();
+    var d = Math.max(r.width, r.height) * 1.7;
+    var s = document.createElement('span');
+    s.className = 'adw-ripple';
+    s.style.width = d + 'px';
+    s.style.height = d + 'px';
+    s.style.left = (x - r.left - d / 2) + 'px';
+    s.style.top = (y - r.top - d / 2) + 'px';
+    el.appendChild(s);
+    setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 650);
+  }
+
   document.addEventListener('touchstart', function (e) {
     var t = e.touches && e.touches[0];
     var el = e.target && e.target.closest ? e.target.closest('.tcard') : null;
@@ -139,13 +156,16 @@
     clear();
     cur = el; sx = t.clientX; sy = t.clientY;
     el.classList.add('pressed');
+    ripple(el, t.clientX, t.clientY);
     timer = setTimeout(clear, 600);
   }, { passive: true });
+
   document.addEventListener('touchmove', function (e) {
     var t = e.touches && e.touches[0];
     if (!cur || !t) return;
     if (Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10) clear();
   }, { passive: true });
-  document.addEventListener('touchend', function () { setTimeout(clear, 70); }, { passive: true });
+
+  document.addEventListener('touchend', function () { setTimeout(clear, 90); }, { passive: true });
   document.addEventListener('touchcancel', clear, { passive: true });
 })();
