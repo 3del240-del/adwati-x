@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تلخيص النص العربي — أدواتي</title><meta name="description" content="لخّص أي نص عربي أو إنجليزي محليًا في متصفحك باستخراج أهم الجمل، مجانًا وبخصوصية كاملة دون خوادم.">
+<link rel="canonical" href="https://adwati-v.vercel.app/tools/text-summarizer">
+<meta property="og:title" content="تلخيص النص العربي — أدواتي"><meta property="og:description" content="لخّص أي نص عربي أو إنجليزي محليًا في متصفحك باستخراج أهم الجمل، مجانًا وبخصوصية كاملة دون خوادم.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://adwati-v.vercel.app/tools/text-summarizer">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#f6f7fb;color:#17202a;line-height:1.8}
+header{background:#111827;color:#fff;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:22px}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}.crumb{color:#667085;font-size:14px}.crumb a{color:#2563eb;text-decoration:none}
+h1{font-size:32px;line-height:1.4;margin:8px 0}.lead{color:#475467;font-size:18px}
+.card{background:#fff;border:1px solid #e4e7ec;border-radius:16px;padding:20px;margin:20px 0;box-shadow:0 2px 10px rgba(16,24,40,.05)}
+label{display:block;font-weight:700;margin:12px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid #cfd4dc;border-radius:10px;font:inherit;background:#fff}
+button{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}
+button:hover{background:#1d4ed8}.out{margin-top:16px;background:#f2f7ff;border:1px solid #c7dbff;border-radius:12px;padding:14px;white-space:pre-wrap;word-break:break-word}
+.note{background:#fff8e6;border:1px solid #f5d98b;border-radius:12px;padding:12px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.grid a{background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:14px;text-decoration:none;color:#17202a;font-weight:700}
+footer{text-align:center;color:#667085;padding:24px}
+</style></head><body>
+<header><a href="/">أدواتي</a></header><main>
+<nav class="crumb"><a href="/">الرئيسية</a> › تلخيص النص</nav>
+<h1>تلخيص النص</h1><p class="lead">الصق مقالًا طويلًا واحصل على أهم جمله في ثوانٍ، دون أن يغادر نصك متصفحك.</p>
+<section class="card">
+<label for="txt">النص المراد تلخيصه</label><textarea id="txt" rows="9" placeholder="الصق النص الطويل هنا..."></textarea>
+<label for="n">عدد جمل الملخص</label><input id="n" type="number" min="1" max="20" value="3">
+<button id="go" type="button">لخّص النص</button><div id="out" class="out" hidden></div>
+<button id="copy" type="button" hidden>نسخ الملخص</button></section>
+<section class="card"><h2>خطوات الاستخدام</h2><ol><li>الصق النص الطويل.</li><li>اختر عدد جمل الملخص.</li><li>اضغط لخّص وانسخ النتيجة.</li></ol></section>
+<section class="card"><h2>أسئلة شائعة</h2><h3>كيف يعمل التلخيص؟</h3><p>نحسب تكرار الكلمات المهمة ونختار الجمل الأعلى وزنًا مع الحفاظ على ترتيبها.</p><h3>هل يُرسل نصي لخادم؟</h3><p>لا، كل شيء يتم في متصفحك.</p><h3>هل يصلح للمقالات الإنجليزية؟</h3><p>نعم، يعمل مع العربية والإنجليزية.</p></section>
+<h2>أدوات ذات صلة</h2><div class="grid"><a href="/tools/text-rewriter">إعادة صياغة النص</a><a href="/tools/word-counter">عدّاد الكلمات</a><a href="/tools/ocr-text">استخراج نص من صورة</a><a href="/tools/text-to-speech">تحويل نص إلى صوت</a></div>
+</main><footer>أدواتي — كل أدواتك الرقمية في مكان واحد</footer>
+<script>
+var STOP={'في':1,'من':1,'إلى':1,'على':1,'أن':1,'إن':1,'ما':1,'لا':1,'هو':1,'هي':1,'مع':1,'عن':1,'بعد':1,'قبل':1,'عند':1,'لدى':1,'بين':1,'غير':1,'ذو':1,'ذات':1,'كان':1,'يكون':1,'هذا':1,'هذه':1,'ذلك':1,'التي':1,'الذي':1,'the':1,'and':1,'for':1,'with':1,'that':1,'this':1,'from':1,'are':1,'was':1,'were':1};
+function summarize(text,n){var sents=text.replace(/\s+/g,' ').match(/[^.!؟?。]+[.!؟?。]?/g)||[];
+sents=sents.map(function(s){return s.trim()}).filter(function(s){return s.length>15});
+if(sents.length<=n)return sents.join(' ');
+var freq={};text.toLowerCase().split(/[^\u0600-\u06FFa-z0-9]+/).forEach(function(w){if(w.length>2&&!STOP[w])freq[w]=(freq[w]||0)+1});
+var scored=sents.map(function(s,i){var sc=0;s.toLowerCase().split(/[^\u0600-\u06FFa-z0-9]+/).forEach(function(w){sc+=freq[w]||0});return{i:i,s:s,sc:sc/Math.sqrt(s.length)}});
+return scored.sort(function(a,b){return b.sc-a.sc}).slice(0,n).sort(function(a,b){return a.i-b.i}).map(function(x){return x.s}).join(' ')}
+document.getElementById('go').addEventListener('click',function(){var o=document.getElementById('out');o.hidden=false;
+o.textContent=summarize(document.getElementById('txt').value,Math.max(1,+document.getElementById('n').value||3));document.getElementById('copy').hidden=false});
+document.getElementById('copy').addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('out').textContent)});</script></body></html>
