@@ -12,6 +12,7 @@
 <meta property="og:description" content="ضغط الصور، دمج وتقسيم PDF، تحميل فيديو تيك توك بدون علامة مائية، ماسح QR، زخرفة أسماء — معالجة محلية سريعة بخصوصية كاملة.">
 <meta property="og:image" content="https://adwati-v.vercel.app/icon-512.png">
 <meta property="og:url" content="https://adwati-v.vercel.app/">
+<link rel="canonical" href="https://adwati-v.vercel.app/">
 <meta property="og:type" content="website">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"أدواتي","alternateName":"Adawati","url":"https://adwati-v.vercel.app/"}
@@ -1627,6 +1628,18 @@ GEN('uuid-generator','fingerprint','مولّد UUID','UUID Generator','أنشئ 
 /* ============ البحث والعرض ============ */
 function normAr(s){return String(s).toLowerCase().replace(/[\u064B-\u0652\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ئ|ؤ/g,'ء');}
 function kwsOf(x){var k=x.kw;if(k==null)return'';return Array.isArray(k)?k.join(' '):String(k);}
+/* ===== أدوات جديدة: صفحات مستقلة في /tools/<slug> ===== */
+var STANDALONE_TOOLS={'instagram-profile-picture-downloader':1,'instagram-story-downloader':1,'facebook-reels-downloader':1,'twitter-video-downloader':1,'tiktok-audio-downloader':1,'youtube-earnings-calculator':1,'tiktok-earnings-calculator':1,'instagram-hashtag-generator':1,'text-rewriter':1,'text-summarizer':1};
+reg({id:'instagram-profile-picture-downloader',cat:'image',icon:'camera',kind:'text',ar:{name:'تحميل صورة بروفايل إنستجرام',desc:'حمّل صورة بروفايل إنستجرام من رابط مباشر مجانًا وبدون تسجيل دخول.'},en:{name:'Instagram Profile Picture Downloader',desc:'Download an Instagram profile picture from a direct link, free and without logging in.'},kw:["انستجرام", "بروفايل", "instagram"],build:function(){location.assign('/tools/'+'instagram-profile-picture-downloader');}});
+reg({id:'instagram-story-downloader',cat:'video',icon:'circle-play',kind:'text',ar:{name:'تحميل ستوري إنستجرام',desc:'حمّل ستوري إنستجرام التي تملكها أو المسموح لك بها من رابط مباشر مجانًا.'},en:{name:'Instagram Story Downloader',desc:'Download Instagram stories you own or are allowed to save, from a direct link.'},kw:["انستجرام", "ستوري", "instagram", "story"],build:function(){location.assign('/tools/'+'instagram-story-downloader');}});
+reg({id:'facebook-reels-downloader',cat:'video',icon:'clapperboard',kind:'text',ar:{name:'تحميل ريلز فيسبوك',desc:'حمّل ريلز فيسبوك الذي تملكه أو المسموح لك به من رابط مباشر مجانًا.'},en:{name:'Facebook Reels Downloader',desc:'Download Facebook reels you own or are allowed to save, from a direct link.'},kw:["فيسبوك", "ريلز", "facebook", "reels"],build:function(){location.assign('/tools/'+'facebook-reels-downloader');}});
+reg({id:'twitter-video-downloader',cat:'video',icon:'twitter',kind:'text',ar:{name:'تحميل فيديو تويتر X',desc:'حمّل فيديو تويتر (X) الذي تملكه أو المسموح لك به من رابط مباشر مجانًا.'},en:{name:'Twitter Video Downloader',desc:'Download Twitter (X) videos you own or are allowed to save, from a direct link.'},kw:["تويتر", "فيديو", "twitter"],build:function(){location.assign('/tools/'+'twitter-video-downloader');}});
+reg({id:'tiktok-audio-downloader',cat:'audio',icon:'music',kind:'text',ar:{name:'تحميل صوت تيك توك MP3',desc:'حمّل صوت تيك توك بصيغة MP3 من رابط مباشر، للأصوات المسموح لك بها.'},en:{name:'TikTok Audio Downloader',desc:'Download TikTok audio as MP3 from a direct link, for sounds you may use.'},kw:["تيك توك", "صوت", "mp3", "tiktok"],build:function(){location.assign('/tools/'+'tiktok-audio-downloader');}});
+reg({id:'youtube-earnings-calculator',cat:'gen',icon:'calculator',kind:'text',ar:{name:'حاسبة أرباح يوتيوب',desc:'احسب أرباح قناتك على يوتيوب تقديريًا من المشاهدات وقيمة RPM.'},en:{name:'YouTube Earnings Calculator',desc:'Estimate your YouTube channel earnings from views and RPM.'},kw:["يوتيوب", "ارباح", "youtube"],build:function(){location.assign('/tools/'+'youtube-earnings-calculator');}});
+reg({id:'tiktok-earnings-calculator',cat:'gen',icon:'calculator',kind:'text',ar:{name:'حاسبة أرباح تيك توك',desc:'احسب أرباح تيك توك تقديريًا من المشاهدات وهدايا البث.'},en:{name:'TikTok Earnings Calculator',desc:'Estimate TikTok earnings from views and live gifts.'},kw:["تيك توك", "ارباح", "tiktok"],build:function(){location.assign('/tools/'+'tiktok-earnings-calculator');}});
+reg({id:'instagram-hashtag-generator',cat:'gen',icon:'hash',kind:'text',ar:{name:'مولّد هاشتاجات إنستجرام',desc:'ولّد هاشتاجات إنستجرام عربية وإنجليزية جاهزة للنسخ حسب موضوع منشورك.'},en:{name:'Instagram Hashtag Generator',desc:'Generate ready-to-copy Arabic and English Instagram hashtags by topic.'},kw:["هاشتاج", "انستجرام", "hashtag"],build:function(){location.assign('/tools/'+'instagram-hashtag-generator');}});
+reg({id:'text-rewriter',cat:'text',icon:'pen-line',kind:'text',ar:{name:'إعادة صياغة النص العربي',desc:'أعد صياغة نصك العربي محليًا في متصفحك بمرادفات عربية شائعة.'},en:{name:'Arabic Text Rewriter',desc:'Rewrite your Arabic text locally in your browser with common synonyms.'},kw:["صياغة", "نص", "rewrite"],build:function(){location.assign('/tools/'+'text-rewriter');}});
+reg({id:'text-summarizer',cat:'text',icon:'list-collapse',kind:'text',ar:{name:'تلخيص النص العربي',desc:'لخّص أي نص عربي أو إنجليزي محليًا باستخراج أهم الجمل.'},en:{name:'Text Summarizer',desc:'Summarize Arabic or English text locally by extracting key sentences.'},kw:["تلخيص", "نص", "summarize"],build:function(){location.assign('/tools/'+'text-summarizer');}});
 function searchTools(q){
  var nq=normAr(q).trim().split(/\s+/).filter(Boolean);
  if(!nq.length)return[];
@@ -2834,7 +2847,7 @@ function routePath(){
  var m=location.pathname.match(/^\/tools\/([A-Za-z0-9_-]+)\/?$/);
  return m?('tools/'+m[1]):'';
 }
-document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.getAttribute('href');if(!h||h.charAt(0)!=='/'||h.charAt(1)==='/')return;if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.getAttribute('target')==='_blank')return;e.preventDefault();var u=h;if(location.pathname+location.search===u){route();return;}history.pushState({},'',u);route();window.scrollTo(0,0);});
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.getAttribute('href');if(!h||h.charAt(0)!=='/'||h.charAt(1)==='/')return;if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.getAttribute('target')==='_blank')return;if(h.indexOf('/tools/')===0&&STANDALONE_TOOLS[h.slice(7)])return;e.preventDefault();var u=h;if(location.pathname+location.search===u){route();return;}history.pushState({},'',u);route();window.scrollTo(0,0);});
 window.addEventListener('popstate',function(){route();});
 function doRoute(){
  if(currentAbort)currentAbort.abort();
