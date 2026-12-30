@@ -7,7 +7,7 @@
   <link rel="icon" href="/icon-128.png">
 <link rel="apple-touch-icon" href="/icon-128.png">
 <meta property="og:site_name" content="أدواتي">
-<meta property="og:title" content="تحميل فيديو من رابط — أدواتي">
+<meta property="og:title" content="تحميل فيديو من رابط أونلاين مجانًا — أدواتي">
 <meta property="og:description" content="الصق رابط فيديو من تيك توك أو فيسبوك أو انستجرام أو رابط ملف مباشر، اختار الجودة اللي تناسبك ونزّله على جهازك. استخدمه في المحتوى اللي تملكه أو المسموح لك بيه.">
 <meta property="og:image" content="https://adwati-v.vercel.app/icon-512.png">
 <meta property="og:url" content="https://adwati-v.vercel.app/tools/video-downloader">
@@ -16,7 +16,7 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"أدواتي","alternateName":"Adawati","url":"https://adwati-v.vercel.app/"}
 </script>
 <meta name="google-site-verification" content="xneD2LTbB6sSxlBkH5QCePOAw2iwham7y60KKeUjWV8">
-<title>تحميل فيديو من رابط — أدواتي</title>
+<title>تحميل فيديو من رابط أونلاين مجانًا — أدواتي</title>
 <meta name="description" content="الصق رابط فيديو من تيك توك أو فيسبوك أو انستجرام أو رابط ملف مباشر، اختار الجودة اللي تناسبك ونزّله على جهازك. استخدمه في المحتوى اللي تملكه أو المسموح لك بيه.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -331,7 +331,7 @@ html.rv-on [data-rv].rv-in{opacity:1;transform:none}
 .toolhead .share-btn i[data-lucide]{width:16px;height:16px}
 .toolhead > div{min-width:0}
 </style>
-</head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "تحميل فيديو من رابط", "url": "https://adwati-v.vercel.app/tools/video-downloader", "description": "الصق رابط فيديو من تيك توك أو فيسبوك أو انستجرام أو رابط ملف مباشر، اختار الجودة اللي تناسبك ونزّله على جهازك. استخدمه في المحتوى اللي تملكه أو المسموح لك بيه.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ar", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://adwati-v.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "أدوات الفيديو", "item": "https://adwati-v.vercel.app/tools/video"}, {"@type": "ListItem", "position": 3, "name": "تحميل فيديو من رابط", "item": "https://adwati-v.vercel.app/tools/video-downloader"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ليه بعض الروابط مش بتشتغل؟", "acceptedAnswer": {"@type": "Answer", "text": "المنصات بتغيّر طرق الحماية باستمرار، والفيديو الخاص أو المحمي أو المحذوف مش بيتحمّل. جرّب رابط تاني أو رابط ملف مباشر."}}, {"@type": "Question", "name": "هل التحميل قانوني؟", "acceptedAnswer": {"@type": "Answer", "text": "ده بيعتمد على المحتوى والمنصة. نزّل بس الفيديوهات اللي تملكها أو اللي مسموح لك باستخدامها."}}, {"@type": "Question", "name": "هل الفيديو بيتخزن عندكم؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ، الملف بيوصل لجهازك مباشرة والمكان اللي بيتخزن فيه هو جهازك."}}, {"@type": "Question", "name": "'+t(f.q)+'", "acceptedAnswer": {"@type": "Answer", "text": "'+t(f.a)+'"}}, {"@type": "Question", "name": "'+f[0]+'", "acceptedAnswer": {"@type": "Answer", "text": "'+f[1]+'"}}, {"@type": "Question", "name": "'+t(f.q)+'", "acceptedAnswer": {"@type": "Answer", "text": "'+t(f.a)+'"}}]}]}</script></head>
 <body>
 <div id="bootErr"></div>
 <noscript><div style="background:#d23b3b;color:#fff;padding:14px 22px">هذه الصفحة تحتاج تفعيل JavaScript — This page requires JavaScript.</div></noscript>
@@ -2846,7 +2846,7 @@ function doRoute(){
   var x=TMAP[h.slice(6)];
   var name=(LANG==='ar')?x.ar.name:x.en.name,d=(LANG==='ar')?x.ar.desc:x.en.desc;
   var sd=SEOD[x.id];desc=sd?((LANG==='ar')?sd.ar:sd.en):d;
-  title=name+' — أدواتي';
+  title=(x.id==='ocr-text'&&LANG==='ar'?'تحويل الصورة إلى نص قابل للنسخ أونلاين مجانًا':x.id==='video-to-audio'&&LANG==='ar'?'تحويل فيديو إلى صوت أونلاين مجانًا':x.id==='video-extract-audio'&&LANG==='ar'?'استخراج الصوت من الفيديو MP3 وWAV مجانًا':name+(LANG==='ar'?' أونلاين مجانًا':' online free'))+' — أدواتي';
   app.innerHTML=toolHTML(x);
   rememberTool(x.id);
   var stage=$('#stage',app);
