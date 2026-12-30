@@ -7,7 +7,7 @@
   <link rel="icon" href="/icon-128.png">
 <link rel="apple-touch-icon" href="/icon-128.png">
 <meta property="og:site_name" content="أدواتي">
-<meta property="og:title" content="محوّل الصور الشامل — أدواتي">
+<meta property="og:title" content="محوّل الصور الشامل أونلاين مجانًا — أدواتي">
 <meta property="og:description" content="حوّل بين PNG وJPG وWebP من مكان واحد بدل ما تدور على أداة لكل صيغة. اختار الصيغة اللي محتاجها ونزّل الصورة جاهزة.">
 <meta property="og:image" content="https://adwati-v.vercel.app/icon-512.png">
 <meta property="og:url" content="https://adwati-v.vercel.app/tools/image-converter">
@@ -16,7 +16,7 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"أدواتي","alternateName":"Adawati","url":"https://adwati-v.vercel.app/"}
 </script>
 <meta name="google-site-verification" content="xneD2LTbB6sSxlBkH5QCePOAw2iwham7y60KKeUjWV8">
-<title>محوّل الصور الشامل — أدواتي</title>
+<title>محوّل الصور الشامل أونلاين مجانًا — أدواتي</title>
 <meta name="description" content="حوّل بين PNG وJPG وWebP من مكان واحد بدل ما تدور على أداة لكل صيغة. اختار الصيغة اللي محتاجها ونزّل الصورة جاهزة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -331,7 +331,7 @@ html.rv-on [data-rv].rv-in{opacity:1;transform:none}
 .toolhead .share-btn i[data-lucide]{width:16px;height:16px}
 .toolhead > div{min-width:0}
 </style>
-</head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "محوّل الصور الشامل", "url": "https://adwati-v.vercel.app/tools/image-converter", "description": "حوّل بين PNG وJPG وWebP من مكان واحد بدل ما تدور على أداة لكل صيغة. اختار الصيغة اللي محتاجها ونزّل الصورة جاهزة.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ar", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://adwati-v.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "أدوات الصور", "item": "https://adwati-v.vercel.app/tools/image"}, {"@type": "ListItem", "position": 3, "name": "محوّل الصور الشامل", "item": "https://adwati-v.vercel.app/tools/image-converter"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "أنسب صيغة إيه لصوري؟", "acceptedAnswer": {"@type": "Answer", "text": "PNG للتصميمات والنصوص، JPG للصور والفوتوغرافيا، WebP للمواقع اللي محتاجة سرعة."}}, {"@type": "Question", "name": "هل الأداة بتغيّر أبعاد الصورة؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ، بتغيّر الصيغة بس. لتغيير المقاس استخدم أداة تغيير الأبعاد."}}, {"@type": "Question", "name": "هل الملفات بتترفع؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ، كل التحويل بيحصل في المتصفح."}}, {"@type": "Question", "name": "'+t(f.q)+'", "acceptedAnswer": {"@type": "Answer", "text": "'+t(f.a)+'"}}, {"@type": "Question", "name": "'+f[0]+'", "acceptedAnswer": {"@type": "Answer", "text": "'+f[1]+'"}}, {"@type": "Question", "name": "'+t(f.q)+'", "acceptedAnswer": {"@type": "Answer", "text": "'+t(f.a)+'"}}]}]}</script></head>
 <body>
 <div id="bootErr"></div>
 <noscript><div style="background:#d23b3b;color:#fff;padding:14px 22px">هذه الصفحة تحتاج تفعيل JavaScript — This page requires JavaScript.</div></noscript>
@@ -2846,7 +2846,7 @@ function doRoute(){
   var x=TMAP[h.slice(6)];
   var name=(LANG==='ar')?x.ar.name:x.en.name,d=(LANG==='ar')?x.ar.desc:x.en.desc;
   var sd=SEOD[x.id];desc=sd?((LANG==='ar')?sd.ar:sd.en):d;
-  title=name+' — أدواتي';
+  title=(x.id==='ocr-text'&&LANG==='ar'?'تحويل الصورة إلى نص قابل للنسخ أونلاين مجانًا':x.id==='video-to-audio'&&LANG==='ar'?'تحويل فيديو إلى صوت أونلاين مجانًا':x.id==='video-extract-audio'&&LANG==='ar'?'استخراج الصوت من الفيديو MP3 وWAV مجانًا':name+(LANG==='ar'?' أونلاين مجانًا':' online free'))+' — أدواتي';
   app.innerHTML=toolHTML(x);
   rememberTool(x.id);
   var stage=$('#stage',app);
